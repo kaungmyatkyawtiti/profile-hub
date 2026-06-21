@@ -1,0 +1,75 @@
+.profile-container {  
+  width: 100%;
+  max-width: 550px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px    
+}
+
+.profile-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%; 
+  object-fit: cover;
+  border: 2px solid var(--primary-color);
+}
+
+.upload-form {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-radius: var(--radius-sm);
+}
+
+.file-upload-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.file-upload-btn {
+  padding: 8px;
+  background: #e8ebef;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #374151;
+  border: 1px solid #cbcdd1;
+  transition: all 0.2s;
+}
+
+.file-upload-btn:hover {
+  background-color: #d5d8dc;
+}
+
+.file-upload-txt {
+  font-size: 13px;
+}
+
+.btn-upload {
+  background-color: #3b82f6;
+  color: white;
+}
+
+.btn-upload:hover {
+  background-color: #2563eb;
+}
+
+.profile-detail {
+  list-style: none;
+  padding: 0;
+}
+
+.profile-detail li {
+  padding: 10px 0;
+}
+
+.btn-logout {
+  background-color: #ef4444; 
+  color: white;
+}
+
+.btn-logout:hover {
+  background-color: #dc2626;
+}

@@ -1,0 +1,4 @@
+name: profile-hub
+recipe: lemp
+config:
+  webroot: public
