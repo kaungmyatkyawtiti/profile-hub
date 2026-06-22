@@ -29,8 +29,14 @@
     <div class="auth-container">
       <h1 class="login-header">Login</h1>
       <div class="auth-card">
+        <?php if (isset($_GET["registered"])) : ?>
+          <div class="alert alert-success">
+            Account created. Please login
+          </div>
+        <?php endif ?>
+
         <?php if (isset($_GET["incorrect"])) : ?>
-          <div class="alert-error">
+          <div class="alert alert-error">
             Incorrect Eamil or Password
           </div>
         <?php endif ?>

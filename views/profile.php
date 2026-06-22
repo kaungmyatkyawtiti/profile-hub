@@ -1,9 +1,8 @@
 <?php
-session_start();
 
-if (!isset($_SESSION["user"])) {
-  header("location: login");
-}
+use App\Helpers\Auth;
+
+$auth = Auth::check();
 ?>
 
 <!DOCTYPE html>
@@ -22,35 +21,33 @@ if (!isset($_SESSION["user"])) {
       <div class="items-center" style="gap: 12px;">
 
         <?php
-          $profileImagePath = __DIR__ . '/../public/images/profile.jpg';
-          $displayImage = file_exists($profileImagePath) ? '/images/profile.jpg' : '/images/avatar.jpg';
+        $photoName = $auth->photo ?? "avatar.jpg";
+        $imageSrc = "/images/" . $photoName;
         ?>
 
-        <img 
-          src="<?php echo $displayImage; ?>?t=<?php echo time(); ?>" 
-          alt="Profile Picture" 
+        <img
+          src="<?= $imageSrc ?>"
+          alt="Profile Picture"
           class="profile-avatar">
-       
+
         <div class="flex-col" style="gap: 3px;">
-          <h1>Nott Nott</h1>
-          <p class="role-badge">Admin</p>
+          <h1><?= $auth->name ?></h1>
+          <p class="role-badge"><?= $auth->role ?></p>
         </div>
       </div>
 
-      <?php if(isset($_GET["error"])): ?>
+      <?php if (isset($_GET["error"])): ?>
         <script>
           alert("Cannot Upload File");
         </script>
       <?php endif ?>
 
-      
-      
       <ul class="profile-detail">
         <li>
-          <form 
-            action="/upload" 
+          <form
+            action="/upload"
             method="POST"
-            enctype="multipart/form-data" 
+            enctype="multipart/form-data"
             class="upload-form">
             <div class="file-upload-wrapper">
               <input type="file" name="photo" id="file-upload" accept="image/*" style="display: none;">
@@ -58,13 +55,19 @@ if (!isset($_SESSION["user"])) {
                 Choose Image
               </label>
               <span class="file-upload-txt">No File Choosen</span>
-            </div>  
+            </div>
             <button type="submit" class="btn-primary btn-upload">Upload</button>
           </form>
         </li>
-        <li><strong>Email:</strong> nott@example.com</li>
-        <li><strong>Joined:</strong> June 2026</li>
-        <li><strong>Location:</strong> South Korea</li>
+        <li><strong>Email:</strong><?= $auth->email ?></li>
+        <li>
+          <strong>Joined:</strong>
+          <?php
+          $date = new DateTime($auth->created_at);
+          echo $date->format('F j, Y');
+          ?>
+        </li>
+        <li><strong>Location:</strong><?= $auth->address ?></li>
       </ul>
 
       <form action="/logout" method="POST">
@@ -74,4 +77,5 @@ if (!isset($_SESSION["user"])) {
   </div>
 </body>
 <script src="/js/fileupload.js"></script>
+
 </html>

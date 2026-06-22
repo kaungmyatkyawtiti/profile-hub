@@ -1,12 +1,18 @@
 <?php
+
+use App\Models\UserTable;
+
 session_start();
 
 $email = $_POST["email"];
-$password = $_POST["password"];
+$password = md5($_POST["password"]);
 
-if($email === "nottnott@gmail.com" && $password === "password") {
-    $_SESSION["user"] = ["username" => "nott nott"];
-    header("location: profile");
+$userTable = new UserTable();
+$user = $userTable->findByEmailAndPassword($email, $password);
+
+if ($user) {
+  $_SESSION["user"] = $user;
+  header("location: /profile");
 } else {
-    header("location: login?incorrect=1");
+  header("location: /login?incorrect=true");
 }

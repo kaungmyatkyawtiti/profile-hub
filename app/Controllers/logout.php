@@ -1,6 +1,8 @@
 <?php
 
+use App\Helpers\HTTP;
+
 session_start();
 unset($_SESSION["user"]);
 
-header("location: /login");
+HTTP::redirect("/login");

@@ -4,6 +4,7 @@
 # Environment files
 .env
 .env.*
+!.env.sample
 
 # OS generated files
 .DS_Store
